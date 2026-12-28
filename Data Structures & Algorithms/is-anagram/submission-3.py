@@ -1,0 +1,16 @@
+from collections import defaultdict
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+        size = len(s)
+        s_map = defaultdict(int)
+        t_map = defaultdict(int)
+        for i in range(size):
+            s_map[s[i]] +=1
+            t_map[t[i]] +=1
+
+        for key in s_map.keys():
+            if s_map[key] != t_map[key]:
+                return False
+        return True
